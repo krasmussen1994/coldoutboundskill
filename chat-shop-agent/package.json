@@ -1,0 +1,32 @@
+{
+  "name": "chat-shop-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Visits a company website like a buyer, asks its chat widget two fixed questions, and reports the verbatim answers with screenshots.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "dev": "tsx watch src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/guards.test.ts test/transcript.test.ts test/queue.test.ts",
+    "acceptance": "tsx scripts/acceptance.ts",
+    "test:e2e": "BROWSER=local LLM=off STORAGE_DRIVER=local LOCAL_DATA_DIR=data/test node --import tsx --test --test-concurrency=1 test/e2e.test.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
+    "@aws-sdk/client-s3": "^3.1188.0",
+    "@browserbasehq/sdk": "^2.30.0",
+    "@hono/node-server": "^2.1.11",
+    "hono": "^5.0.0",
+    "playwright-core": "1.63.0",
+    "tsx": "^4.20.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}
